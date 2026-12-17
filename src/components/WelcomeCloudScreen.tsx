@@ -4,6 +4,8 @@ import { PWAInstallButton } from './PWAInstallButton';
 interface WelcomeCloudScreenProps {
   sessionCount: number;
   lastSyncedText: string;
+  isBleConnected: boolean;
+  bleDeviceName: string | null;
   onCloudSync: () => void;
   onOpenReports: () => void;
   onConnectHandpiece: () => void;
@@ -12,6 +14,8 @@ interface WelcomeCloudScreenProps {
 export const WelcomeCloudScreen: React.FC<WelcomeCloudScreenProps> = ({
   sessionCount,
   lastSyncedText,
+  isBleConnected,
+  bleDeviceName,
   onCloudSync,
   onOpenReports,
   onConnectHandpiece,
@@ -51,6 +55,24 @@ export const WelcomeCloudScreen: React.FC<WelcomeCloudScreenProps> = ({
 
           <div className="flex items-center gap-2">
             <PWAInstallButton compact />
+
+            <button
+              type="button"
+              onClick={onConnectHandpiece}
+              aria-label={isBleConnected ? `Bluetooth connected: ${bleDeviceName}` : 'Connect Bluetooth hardware'}
+              className={`min-h-[40px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border max-w-[140px] transition-colors duration-100 cursor-pointer ${
+                isBleConnected
+                  ? 'bg-success-container text-on-success-container border-success/40'
+                  : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:border-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
+                {isBleConnected ? 'bluetooth_connected' : 'bluetooth_disabled'}
+              </span>
+              <span className="font-mono text-[11px] font-medium truncate">
+                {isBleConnected ? bleDeviceName || 'BLE On' : 'No BLE'}
+              </span>
+            </button>
 
             {/* Interactive Cloud Sync Status Pill */}
             <button

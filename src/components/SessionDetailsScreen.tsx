@@ -1,26 +1,42 @@
 import React from 'react';
-import { HandpieceDevice, SessionFormDetails } from '../types/telemetry';
+import { SessionFormDetails } from '../types/telemetry';
+import { BluetoothRequiredGate } from './BluetoothRequiredGate';
 
 interface SessionDetailsScreenProps {
-  device: HandpieceDevice;
+  isBleConnected: boolean;
+  bleDeviceName: string | null;
   form: SessionFormDetails;
   onChangeForm: (patch: Partial<SessionFormDetails>) => void;
   onBack: () => void;
+  onGoToBluetooth: () => void;
   onOpenCalibration: () => void;
   onQuickZeroHome: () => void;
   onStartMonitoring: () => void;
 }
 
 export const SessionDetailsScreen: React.FC<SessionDetailsScreenProps> = ({
-  device,
+  isBleConnected,
+  bleDeviceName,
   form,
   onChangeForm,
   onBack,
+  onGoToBluetooth,
   onOpenCalibration,
   onQuickZeroHome,
   onStartMonitoring,
 }) => {
-  const shortDevice = device.name.split(' ').pop() || 'S4';
+  if (!isBleConnected) {
+    return (
+      <BluetoothRequiredGate
+        title="Bluetooth Handpiece Required"
+        description="Connect your real Bluetooth dental drill before configuring a patient session."
+        onGoToBluetooth={onGoToBluetooth}
+        onBack={onBack}
+      />
+    );
+  }
+
+  const shortDevice = bleDeviceName || 'BLE Linked';
 
   return (
     <div className="min-h-screen lg:min-h-[calc(100vh-69px)] w-full bg-surface text-on-surface flex flex-col justify-between p-4 lg:p-8">
@@ -72,11 +88,11 @@ export const SessionDetailsScreen: React.FC<SessionDetailsScreenProps> = ({
 
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container shrink-0 max-w-[160px]"
               >
-                <span className="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true" />
-                <span className="font-mono text-[12px] leading-[16px] font-medium">
-                  {shortDevice} · {device.bleVersion}
+                <span className="w-2 h-2 rounded-full bg-success inline-block shrink-0" aria-hidden="true" />
+                <span className="font-mono text-[12px] leading-[16px] font-medium truncate">
+                  {shortDevice}
                 </span>
               </span>
             </div>
@@ -109,7 +125,7 @@ export const SessionDetailsScreen: React.FC<SessionDetailsScreenProps> = ({
               <span className="font-label text-[11px] font-semibold text-primary tracking-wide">
                 CLINICAL RECORD · {form.sessionId}
               </span>
-              <span className="font-mono text-[12px] font-medium text-success">CLOUD SYNCED</span>
+              <span className="font-mono text-[12px] font-medium text-success">HARDWARE READY</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-1">

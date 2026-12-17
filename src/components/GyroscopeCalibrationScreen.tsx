@@ -1,49 +1,54 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { LiveHardwareTelemetry } from '../hooks/useWebBluetooth';
 import { SessionFormDetails } from '../types/telemetry';
+import { BluetoothRequiredGate } from './BluetoothRequiredGate';
 import { GyroscopeReticleSvg } from './GyroscopeReticleSvg';
 
 interface GyroscopeCalibrationScreenProps {
+  isBleConnected: boolean;
+  telemetry: LiveHardwareTelemetry;
   form: SessionFormDetails;
   onZeroHome: (pitchOffset: number, rollOffset: number) => void;
+  onGoToBluetooth: () => void;
   onBack: () => void;
   onStartMonitoring: () => void;
 }
 
 export const GyroscopeCalibrationScreen: React.FC<GyroscopeCalibrationScreenProps> = ({
+  isBleConnected,
+  telemetry,
   form,
   onZeroHome,
+  onGoToBluetooth,
   onBack,
   onStartMonitoring,
 }) => {
-  const [pitch, setPitch] = useState(form.homeZeroed ? 0 : 0.6);
-  const [roll, setRoll] = useState(form.homeZeroed ? 0 : -0.5);
+  const [zeroOffsetPitch, setZeroOffsetPitch] = useState(form.homeOffsetPitch);
+  const [zeroOffsetRoll, setZeroOffsetRoll] = useState(form.homeOffsetRoll);
   const [isZeroed, setIsZeroed] = useState(form.homeZeroed);
 
-  useEffect(() => {
-    if (isZeroed) return;
-    const timer = window.setInterval(() => {
-      const t = Date.now() / 900;
-      setPitch(Number((0.6 + Math.sin(t) * 0.15).toFixed(1)));
-      setRoll(Number((-0.5 + Math.cos(t * 0.8) * 0.15).toFixed(1)));
-    }, 250);
-    return () => window.clearInterval(timer);
-  }, [isZeroed]);
+  if (!isBleConnected) {
+    return (
+      <BluetoothRequiredGate
+        title="Bluetooth Required for Calibration"
+        description="Connect your real Bluetooth handpiece before calibrating the gyroscope home position."
+        onGoToBluetooth={onGoToBluetooth}
+        onBack={onBack}
+      />
+    );
+  }
 
+  const pitch = Number((telemetry.rawPitch - (isZeroed ? zeroOffsetPitch : 0)).toFixed(1));
+  const roll = Number((telemetry.rawRoll - (isZeroed ? zeroOffsetRoll : 0)).toFixed(1));
   const tilt = Number(Math.hypot(pitch, roll).toFixed(1));
   const shortTooth = form.targetTooth.split(' ')[0] || form.targetTooth;
   const shortDoc = form.doctorName.replace(', DDS', '').replace(', DMD', '').replace('Marcus ', '');
 
   const handleSetHome = () => {
+    setZeroOffsetPitch(telemetry.rawPitch);
+    setZeroOffsetRoll(telemetry.rawRoll);
     setIsZeroed(true);
-    setPitch(0);
-    setRoll(0);
-    onZeroHome(pitch, roll);
-  };
-
-  const handlePointerTilt = (newPitch: number, newRoll: number) => {
-    setIsZeroed(false);
-    setPitch(newPitch);
-    setRoll(newRoll);
+    onZeroHome(telemetry.rawPitch, telemetry.rawRoll);
   };
 
   const formatSigned = (val: number) => {
@@ -111,8 +116,10 @@ export const GyroscopeCalibrationScreen: React.FC<GyroscopeCalibrationScreenProp
                   <h2 className="font-title text-[16px] leading-[22px] font-semibold text-on-surface">
                     Home Position
                   </h2>
-                  <span className="font-body text-[12px] leading-[16px] text-on-surface-variant">
-                    Hold handpiece steady to zero axes
+                  <span className="font-body text-[12px] leading-[16px] text-on-surface-variant tabular-nums">
+                    {telemetry.packetCount > 0
+                      ? `Live BLE stream · ${telemetry.packetCount} packets`
+                      : 'GATT connected — waiting for sensor packets'}
                   </span>
                 </div>
               </div>
@@ -126,8 +133,6 @@ export const GyroscopeCalibrationScreen: React.FC<GyroscopeCalibrationScreenProp
                 rollDeg={roll}
                 axialOffsetMm={tilt * 0.12}
                 sizeClassName="w-64 h-64"
-                interactive
-                onPointerTilt={handlePointerTilt}
               />
 
               <div className="inline-flex items-center justify-center px-6 py-1 rounded-md bg-surface-container-lowest border border-primary">
@@ -169,23 +174,25 @@ export const GyroscopeCalibrationScreen: React.FC<GyroscopeCalibrationScreenProp
             </div>
           </section>
 
-          {/* Desktop Side Calibration Checklist & Actions (Visible on lg, Mobile uses footer below) */}
+          {/* Desktop Side Calibration Checklist & Actions */}
           <aside className="hidden lg:flex lg:col-span-5 flex-col gap-4 w-full">
             <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col gap-4">
               <h2 className="font-title text-[16px] font-semibold text-on-surface">
-                Calibration Protocol
+                Hardware Calibration
               </h2>
               <p className="font-body text-[14px] text-on-surface-variant leading-relaxed">
-                Rest the handpiece on the tooth reference cusp or click and drag the reticle to verify axis response before locking the zero baseline.
+                Hold your real Bluetooth dental handpiece steady against the target reference tooth and tap <strong>Set Home Position</strong> to lock the hardware zero baseline.
               </p>
               <div className="flex flex-col gap-3 pt-2 border-t border-outline-variant">
                 <div className="flex items-center justify-between text-[13px]">
-                  <span className="text-on-surface-variant">Target Excursion Window</span>
-                  <span className="font-mono font-medium text-on-surface">±5.0°</span>
+                  <span className="text-on-surface-variant">Raw Sensor Pitch / Roll</span>
+                  <span className="font-mono font-medium text-on-surface tabular-nums">
+                    {formatSigned(telemetry.rawPitch)} / {formatSigned(telemetry.rawRoll)}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between text-[13px]">
-                  <span className="text-on-surface-variant">Sampling Frequency</span>
-                  <span className="font-mono font-medium text-on-surface">1.2 kHz</span>
+                  <span className="text-on-surface-variant">Target Excursion Window</span>
+                  <span className="font-mono font-medium text-on-surface">±5.0°</span>
                 </div>
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="text-on-surface-variant">Baseline Lock</span>

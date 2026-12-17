@@ -1,15 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LiveHardwareTelemetry } from '../hooks/useWebBluetooth';
 import {
-  HandpieceDevice,
   RecordedSession,
   SessionFormDetails,
   TelemetryPoint,
 } from '../types/telemetry';
+import { BluetoothRequiredGate } from './BluetoothRequiredGate';
 import { GyroscopeReticleSvg } from './GyroscopeReticleSvg';
 
 interface LiveMonitoringScreenProps {
-  device: HandpieceDevice;
+  isBleConnected: boolean;
+  bleDeviceName: string | null;
+  telemetry: LiveHardwareTelemetry;
   form: SessionFormDetails;
+  onRezero: (rawPitch: number, rawRoll: number) => void;
+  onGoToBluetooth: () => void;
   onEndSession: (recorded: RecordedSession) => void;
 }
 
@@ -24,121 +29,91 @@ function formatDuration(seconds: number): string {
 }
 
 export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
-  device,
+  isBleConnected,
+  bleDeviceName,
+  telemetry,
   form,
+  onRezero,
+  onGoToBluetooth,
   onEndSession,
 }) => {
-  const [pitch, setPitch] = useState(1.8);
-  const [roll, setRoll] = useState(-1.6);
-  const [axialOffset, setAxialOffset] = useState(0.32);
-  const [motorRpm, setMotorRpm] = useState(320.4);
-  const [vibrationRms, setVibrationRms] = useState(1.42);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [manualOverride, setManualOverride] = useState(false);
+  const samplesRef = useRef<TelemetryPoint[]>([]);
 
-  const samplesRef = useRef<TelemetryPoint[]>([
-    {
-      timeLabel: '0:00',
-      seconds: 0,
-      totalError: 2.4,
-      pitch: 1.8,
-      roll: -1.6,
-      axialOffsetMm: 0.32,
-      motorRpmK: 320.4,
-      vibrationRms: 1.42,
-    },
-  ]);
-
+  const pitch = Number((telemetry.rawPitch - form.homeOffsetPitch).toFixed(1));
+  const roll = Number((telemetry.rawRoll - form.homeOffsetRoll).toFixed(1));
   const tilt = Number(Math.hypot(pitch, roll).toFixed(1));
+  const axialOffset = Number(Math.min(2.5, tilt * 0.145).toFixed(2));
+  const motorRpm = telemetry.motorRpmK;
+  const vibrationRms = telemetry.vibrationRms;
+
   const isExcessOffset = axialOffset >= 1.1 || tilt >= 4.5;
 
-  // Color interpolation for numeric readouts matching Stitch script
   const colorT = Math.min(1, Math.max(0, (axialOffset - 0.3) / 1.2));
   const dynamicColor = `rgb(${lerp(0, 239, colorT)}, ${lerp(97, 68, colorT)}, ${lerp(148, 68, colorT)})`;
 
+  // Elapsed session clock (only runs while real BLE hardware is connected)
   useEffect(() => {
-    if (isPaused) return;
-
-    const tickTimer = window.setInterval(() => {
-      if (!manualOverride) {
-        const now = Date.now() / 1000;
-        const nextPitch = Number((1.4 + Math.sin(now * 0.9) * 0.9 + Math.cos(now * 1.7) * 0.3).toFixed(1));
-        const nextRoll = Number((-1.1 + Math.cos(now * 0.75) * 0.8 + Math.sin(now * 1.4) * 0.2).toFixed(1));
-        const nextTilt = Math.hypot(nextPitch, nextRoll);
-        const nextOffset = Number(Math.min(1.5, Math.max(0.08, nextTilt * 0.145)).toFixed(2));
-        const nextRpm = Number((320.4 + Math.sin(now * 1.3) * 3.8).toFixed(1));
-        const nextVib = Number(Math.max(0.9, 1.35 + (nextTilt - 1.5) * 0.18 + Math.sin(now * 2.1) * 0.12).toFixed(2));
-
-        setPitch(nextPitch);
-        setRoll(nextRoll);
-        setAxialOffset(nextOffset);
-        setMotorRpm(nextRpm);
-        setVibrationRms(nextVib);
-      }
-    }, 250);
-
-    return () => window.clearInterval(tickTimer);
-  }, [isPaused, manualOverride]);
-
-  useEffect(() => {
-    if (isPaused) return;
+    if (!isBleConnected) return;
     const secTimer = window.setInterval(() => {
-      setElapsedSec((prev) => {
-        const next = prev + 1;
-        const m = Math.floor(next / 60);
-        const s = next % 60;
-        const timeLabel = `${m}:${String(s).padStart(2, '0')}`;
-        const currentTilt = Number(Math.hypot(pitch, roll).toFixed(1));
-        samplesRef.current.push({
-          timeLabel,
-          seconds: next,
-          totalError: currentTilt,
-          pitch,
-          roll,
-          axialOffsetMm: axialOffset,
-          motorRpmK: motorRpm,
-          vibrationRms,
-        });
-        return next;
-      });
+      setElapsedSec((prev) => prev + 1);
     }, 1000);
-
     return () => window.clearInterval(secTimer);
-  }, [isPaused, pitch, roll, axialOffset, motorRpm, vibrationRms]);
+  }, [isBleConnected]);
+
+  // Record real incoming BLE telemetry samples
+  useEffect(() => {
+    if (!isBleConnected || telemetry.packetCount === 0) return;
+    const m = Math.floor(elapsedSec / 60);
+    const s = elapsedSec % 60;
+    const timeLabel = `${m}:${String(s).padStart(2, '0')}`;
+    samplesRef.current.push({
+      timeLabel,
+      seconds: elapsedSec,
+      totalError: tilt,
+      pitch,
+      roll,
+      axialOffsetMm: axialOffset,
+      motorRpmK: motorRpm,
+      vibrationRms,
+    });
+  }, [isBleConnected, telemetry.packetCount, elapsedSec, tilt, pitch, roll, axialOffset, motorRpm, vibrationRms]);
+
+  if (!isBleConnected) {
+    return (
+      <BluetoothRequiredGate
+        title="Bluetooth Disconnected"
+        description="Live monitoring stopped because no Bluetooth dental handpiece is connected. Pair your real BLE hardware to resume."
+        onGoToBluetooth={onGoToBluetooth}
+      />
+    );
+  }
 
   const handleRezero = () => {
-    setManualOverride(false);
-    setPitch(0);
-    setRoll(0);
-    setAxialOffset(0);
-  };
-
-  const handlePointerTilt = (newPitch: number, newRoll: number) => {
-    setManualOverride(true);
-    setPitch(newPitch);
-    setRoll(newRoll);
-    const nextTilt = Math.hypot(newPitch, newRoll);
-    setAxialOffset(Number(Math.min(1.5, nextTilt * 0.22).toFixed(2)));
-  };
-
-  const handleOffsetSlider = (nextOffsetMm: number) => {
-    setManualOverride(true);
-    setAxialOffset(nextOffsetMm);
-    const targetTilt = nextOffsetMm * 7.5;
-    const nextPitch = Number((targetTilt * 0.74).toFixed(1));
-    const nextRoll = Number((-targetTilt * 0.66).toFixed(1));
-    setPitch(nextPitch);
-    setRoll(nextRoll);
+    onRezero(telemetry.rawPitch, telemetry.rawRoll);
   };
 
   const handleFinishSession = () => {
-    const raw = samplesRef.current;
-    // Downsample to up to 12 crisp points for charts if long, or keep all if short
+    const raw =
+      samplesRef.current.length > 0
+        ? samplesRef.current
+        : [
+            {
+              timeLabel: '0:00',
+              seconds: 0,
+              totalError: tilt,
+              pitch,
+              roll,
+              axialOffsetMm: axialOffset,
+              motorRpmK: motorRpm,
+              vibrationRms,
+            },
+          ];
+
     const step = Math.max(1, Math.floor(raw.length / 10));
     const series = raw.filter((_, idx) => idx % step === 0 || idx === raw.length - 1);
 
-    const n = raw.length || 1;
+    const n = raw.length;
     const meanTilt = Number((raw.reduce((acc, p) => acc + p.totalError, 0) / n).toFixed(1));
     const meanPitch = Number((raw.reduce((acc, p) => acc + p.pitch, 0) / n).toFixed(1));
     const meanRoll = Number((raw.reduce((acc, p) => acc + p.roll, 0) / n).toFixed(1));
@@ -159,9 +134,9 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
       raw.reduce((acc, p) => acc + Math.pow(p.totalError - meanTilt, 2), 0) / n;
     const stdDev = Number(Math.sqrt(variance).toFixed(1));
 
-    const durationStr = formatDuration(Math.max(12, elapsedSec));
+    const durationStr = formatDuration(Math.max(1, elapsedSec));
     const peakIdx = raw.findIndex((p) => p.totalError === peakTilt);
-    const peakTime = raw[Math.max(0, peakIdx)]?.timeLabel || '0:05';
+    const peakTime = raw[Math.max(0, peakIdx)]?.timeLabel || '0:00';
 
     const recorded: RecordedSession = {
       sessionId: form.sessionId,
@@ -172,7 +147,7 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
       date: form.date,
       time: form.time,
       duration: durationStr,
-      deviceName: device.name,
+      deviceName: bleDeviceName || 'BLE Handpiece',
       inZonePct,
       meanTilt,
       meanPitch,
@@ -184,23 +159,23 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
       pitchDrift: Number((raw[raw.length - 1].pitch - raw[0].pitch).toFixed(1)),
       rollDrift: Number((raw[raw.length - 1].roll - raw[0].roll).toFixed(1)),
       motorSpeedKrpm: avgRpm,
-      motorLoadStatus: avgRpm < 312 ? 'Elevated Torque' : 'Optimal Load',
+      motorLoadStatus: avgRpm > 0 && avgRpm < 312 ? 'Elevated Torque' : 'Optimal Load',
       vibrationRms: avgVib,
       vibrationPeak: peakVib,
       vibrationBars: [
-        Math.min(1, avgVib / 2.5),
-        Math.min(1, (avgVib * 1.15) / 2.5),
-        Math.min(1, peakVib / 2.5),
-        Math.min(1, (avgVib * 1.05) / 2.5),
-        Math.min(1, (avgVib * 0.85) / 2.5),
+        Math.min(1, Math.max(0.15, avgVib / 2.5)),
+        Math.min(1, Math.max(0.2, (avgVib * 1.15) / 2.5)),
+        Math.min(1, Math.max(0.25, peakVib / 2.5)),
+        Math.min(1, Math.max(0.2, (avgVib * 1.05) / 2.5)),
+        Math.min(1, Math.max(0.15, (avgVib * 0.85) / 2.5)),
       ],
       cloudUploaded: false,
       series,
       phases: [
         {
           label: 'Initial Access',
-          timeRange: `00:00 – ${raw[Math.floor(n / 3)]?.timeLabel || '0:04'}`,
-          excursion: `±${Math.max(0.5, meanTilt * 0.8).toFixed(1)}°`,
+          timeRange: `00:00 – ${raw[Math.floor(n / 3)]?.timeLabel || '0:01'}`,
+          excursion: `±${Math.max(0.0, meanTilt * 0.8).toFixed(1)}°`,
         },
         {
           label: 'Peak Excursion',
@@ -210,7 +185,7 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
         },
         {
           label: 'Finishing Pass',
-          timeRange: `${raw[Math.floor((n * 2) / 3)]?.timeLabel || '0:08'} – ${durationStr}`,
+          timeRange: `${raw[Math.floor((n * 2) / 3)]?.timeLabel || '0:01'} – ${durationStr}`,
           excursion: `±${meanTilt.toFixed(1)}°`,
         },
       ],
@@ -221,7 +196,8 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
 
   const shortTooth = form.targetTooth.split(' ')[0] || form.targetTooth;
   const shortDoc = form.doctorName.replace(', DDS', '').replace(', DMD', '').replace('Marcus ', '');
-  const formatSigned = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}°`;
+  const formatSigned = (v: number) =>
+    Math.abs(v) < 0.05 ? '0.0°' : `${v > 0 ? '+' : ''}${v.toFixed(1)}°`;
 
   return (
     <div className="min-h-screen lg:min-h-[calc(100vh-69px)] w-full bg-surface text-on-surface flex flex-col justify-between p-4 lg:p-8">
@@ -242,7 +218,9 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container shrink-0"
           >
             <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-            <span className="font-body text-[12px] leading-[16px]">BLE Connected</span>
+            <span className="font-body text-[12px] leading-[16px] max-w-[130px] truncate">
+              {bleDeviceName || 'BLE Connected'}
+            </span>
           </span>
         </header>
 
@@ -289,8 +267,6 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
                 rollDeg={roll}
                 axialOffsetMm={axialOffset}
                 sizeClassName="w-72 h-72 sm:w-80 sm:h-80"
-                interactive
-                onPointerTilt={handlePointerTilt}
               />
 
               {/* Prominent Degree Readout Directly Below Graphic */}
@@ -349,9 +325,8 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
             </div>
           </section>
 
-          {/* Right Column: Live Sensor Readings + Interactive Offset Probe + Controls */}
+          {/* Right Column: Live Sensor Readings + Real BLE Stream Status + Controls */}
           <div className="w-full lg:col-span-5 flex flex-col gap-3">
-            {/* Live Sensor Readings Grid */}
             <section className="grid grid-cols-2 lg:grid-cols-1 gap-3" aria-label="Live handpiece sensor readings">
               <article className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex flex-col gap-1">
                 <div className="flex items-center justify-between">
@@ -365,10 +340,14 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
                 </span>
                 <span
                   className={`font-body text-[12px] ${
-                    motorRpm < 312 ? 'text-warning' : 'text-success'
+                    motorRpm > 0 && motorRpm < 312 ? 'text-warning' : 'text-success'
                   }`}
                 >
-                  {motorRpm < 312 ? 'Elevated Torque' : 'Optimal Load'}
+                  {telemetry.packetCount === 0
+                    ? 'Awaiting sensor data'
+                    : motorRpm > 0 && motorRpm < 312
+                      ? 'Elevated Torque'
+                      : 'Optimal Load'}
                 </span>
               </article>
 
@@ -392,50 +371,25 @@ export const LiveMonitoringScreen: React.FC<LiveMonitoringScreenProps> = ({
               </article>
             </section>
 
-            {/* Interactive Handpiece Offset Simulator (clean chairside probe control) */}
+            {/* Real BLE Telemetry Stream Diagnostics */}
             <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-title text-[14px] font-semibold text-on-surface">
-                  Handpiece Excursion Test
+                  Hardware BLE Stream
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setIsPaused((p) => !p)}
-                  className="text-xs font-medium text-primary hover:underline cursor-pointer"
-                >
-                  {isPaused ? 'Resume Stream' : 'Pause Stream'}
-                </button>
+                <span className="font-mono text-[12px] text-success tabular-nums">
+                  {telemetry.packetCount} packets
+                </span>
               </div>
               <p className="font-body text-[12px] text-on-surface-variant">
-                Drag the reticle or adjust axial offset to test ±5.0° threshold alerts.
+                {telemetry.packetCount > 0
+                  ? 'Receiving live orientation and vibration notifications from paired hardware.'
+                  : 'Connected to GATT server. Waiting for incoming BLE Notify packets (CSV, JSON, or binary).'}
               </p>
-              <label className="flex flex-col gap-1 pt-1">
-                <div className="flex items-center justify-between text-[12px] font-mono">
-                  <span className="text-on-surface-variant">0.00 mm</span>
-                  <span className="text-primary font-semibold tabular-nums">
-                    {axialOffset.toFixed(2)} mm
-                  </span>
-                  <span className="text-error">1.50 mm</span>
+              {telemetry.rawPreview && (
+                <div className="rounded-lg bg-surface-container-low px-3 py-2 font-mono text-[11px] text-on-surface-variant break-all">
+                  RX: {telemetry.rawPreview}
                 </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={1.5}
-                  step={0.02}
-                  value={axialOffset}
-                  onChange={(e) => handleOffsetSlider(parseFloat(e.target.value))}
-                  className="w-full accent-primary cursor-pointer"
-                  aria-label="Test axial offset in millimeters"
-                />
-              </label>
-              {manualOverride && (
-                <button
-                  type="button"
-                  onClick={() => setManualOverride(false)}
-                  className="self-start text-xs font-medium text-primary hover:underline cursor-pointer"
-                >
-                  Return to Live Auto-Stream
-                </button>
               )}
             </section>
 

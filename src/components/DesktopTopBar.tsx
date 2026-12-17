@@ -3,12 +3,16 @@ import { ScreenId } from '../types/telemetry';
 
 interface DesktopTopBarProps {
   currentScreen: ScreenId;
+  isBleConnected: boolean;
+  bleDeviceName: string | null;
   onNavigate: (screen: ScreenId) => void;
   onStartNewSession: () => void;
 }
 
 export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
   currentScreen,
+  isBleConnected,
+  bleDeviceName,
   onNavigate,
   onStartNewSession,
 }) => {
@@ -60,7 +64,25 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
         })}
       </nav>
 
-      <div className="flex items-center shrink-0">
+      <div className="flex items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          onClick={() => onNavigate('bluetooth')}
+          aria-label={isBleConnected ? `Bluetooth connected to ${bleDeviceName}` : 'Connect Bluetooth hardware'}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-mono font-medium max-w-[190px] transition-colors cursor-pointer ${
+            isBleConnected
+              ? 'bg-success-container text-on-success-container border-success/40'
+              : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-primary'
+          }`}
+        >
+          <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
+            {isBleConnected ? 'bluetooth_connected' : 'bluetooth_disabled'}
+          </span>
+          <span className="truncate">
+            {isBleConnected ? bleDeviceName || 'BLE Linked' : 'No BLE'}
+          </span>
+        </button>
+
         <button
           type="button"
           onClick={onStartNewSession}
