@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Monitoring — The Dental Drill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc7b45eea85e20d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-soft': '#E7F2FF',
+        'on-primary-soft': '#003351',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#001D31',
+        'tertiary': '#894D00',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#00201D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'telemetry-tick': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'telemetry-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'telemetry-tick': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin gap-gutter-md">
+
+    <!-- Monitoring Header with Connection Status -->
+    <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Live Monitoring</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">PT-4082 · Tooth #19 · Dr. Vance</span>
+      </div>
+
+      <!-- COMPONENT: badge-success -->
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">BLE Connected</span>
+      </span>
+    </header>
+
+    <!-- Main Telemetry View -->
+    <main class="flex flex-col gap-gutter-md flex-1">
+
+      <!-- Visual Gyroscope Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Visual gyroscope and orientation telemetry">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Gyroscope Logo with Green Dot -->
+            <svg viewBox="0 0 28 28" class="w-7 h-7 shrink-0" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" fill="#E7F2FF" stroke="#006194" stroke-width="2"></circle>
+              <line x1="14" y1="2" x2="14" y2="6" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="14" y1="22" x2="14" y2="26" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="2" y1="14" x2="6" y2="14" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="22" y1="14" x2="26" y2="14" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <circle cx="14" cy="14" r="4" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            </svg>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Visual Gyroscope</h2>
+          </div>
+          <!-- COMPONENT: badge-status -->
+          <span id="gyro-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft transition-colors duration-telemetry-tick">
+            <span id="gyro-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Home 0.0°</span>
+          </span>
+        </header>
+
+        <!-- Extra-Large SVG Artificial Horizon / Gyroscope Reticle -->
+        <div class="flex flex-col items-center gap-gutter-sm py-gutter-xs">
+          <svg id="gyro-svg" viewBox="0 0 280 280" class="w-80 h-80 cursor-pointer" aria-label="Real-time gyroscope reticle showing pitch, roll, tilt, and offset">
+            <!-- Outer Degree Ring & Concentric Radar/Target Grid -->
+            <circle cx="140" cy="140" r="130" fill="#F7F9FF" stroke="#BFC7D2" stroke-width="1.5"></circle>
+            <circle id="gyro-indicator-ring" cx="140" cy="140" r="106" fill="#E7F2FF" stroke="#006194" stroke-width="3.5" style="transition: stroke 150ms ease, fill 150ms ease;"></circle>
+            <circle cx="140" cy="140" r="84" fill="none" stroke="#BFC7D2" stroke-width="1" stroke-dasharray="2 4"></circle>
+            <circle cx="140" cy="140" r="64" fill="#FFFFFF" fill-opacity="0.7" stroke="#93CCFF" stroke-width="1.25"></circle>
+            <circle cx="140" cy="140" r="44" fill="none" stroke="#BFC7D2" stroke-width="1" stroke-dasharray="3 3"></circle>
+
+            <!-- Cardinal Tick Marks -->
+            <line id="tick-top" x1="140" y1="10" x2="140" y2="22" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line id="tick-bottom" x1="140" y1="258" x2="140" y2="270" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line id="tick-left" x1="10" y1="140" x2="22" y2="140" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line id="tick-right" x1="258" y1="140" x2="270" y2="140" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+
+            <!-- Radar Crosshair & Diagonal Grid Reference -->
+            <line x1="65" y1="65" x2="215" y2="215" stroke="#DBE3EE" stroke-width="1"></line>
+            <line x1="215" y1="65" x2="65" y2="215" stroke="#DBE3EE" stroke-width="1"></line>
+            <line x1="34" y1="140" x2="246" y2="140" stroke="#BFC7D2" stroke-width="1"></line>
+            <line x1="140" y1="34" x2="140" y2="246" stroke="#BFC7D2" stroke-width="1"></line>
+
+            <!-- Dynamic Horizon Line & Offset Indicator -->
+            <g id="gyro-horizon" style="transform-box: fill-box; transform-origin: center; transform: rotate(-4deg) translateY(4px); transition: transform 150ms ease;">
+              <line id="gyro-horizon-line" x1="56" y1="140" x2="224" y2="140" stroke="#006194" stroke-width="3.5" stroke-linecap="round" style="transition: stroke 150ms ease;"></line>
+              <circle id="gyro-offset-dot" cx="140" cy="140" r="8" fill="#006194" stroke="#FFFFFF" stroke-width="2" style="transition: fill 150ms ease;"></circle>
+            </g>
+
+            <!-- Center Green Target Dot & Safe Zone Ring -->
+            <circle cx="140" cy="140" r="24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="2 2"></circle>
+            <circle cx="140" cy="140" r="11" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </svg>
+
+          <!-- Prominent Degree Readout Directly Below Graphic -->
+          <div id="gyro-center-readout-box" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm rounded-md bg-surface-container-lowest border border-primary">
+            <span id="gyro-center-readout-text" data-design-text-token="display-lg-mobile" class="font-mono text-display-lg-mobile text-primary tabular-nums">+2.4°</span>
+          </div>
+
+          <!-- Degree Scale Numbers Directly Below Graphic -->
+          <div class="w-80 flex items-center justify-between px-gutter-md pt-gutter-xs border-t border-outline-variant" aria-label="Gyroscope degree scale">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">-5°</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">0°</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+5°</span>
+          </div>
+        </div>
+
+        <!-- 4-Axis Telemetry Grid -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tilt Angle</span>
+            <span id="val-tilt" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+2.4°</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pitch</span>
+            <span id="val-pitch" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">+1.8°</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Roll</span>
+            <span id="val-roll" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">-1.6°</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Axial Offset</span>
+            <span id="val-offset" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">0.32 mm</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Sensor Readings Grid -->
+      <section class="grid grid-cols-2 gap-gutter-md" aria-label="Live handpiece sensor readings">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Motor Speed</span>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">speed</span>
+          </div>
+          <span id="val-rpm" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">320.4 kRPM</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Optimal Load</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vibration RMS</span>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">vibration</span>
+          </div>
+          <span id="val-vib" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">1.42 mm/s²</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Limit: 2.50 mm/s²</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Session Controls -->
+    <footer class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+      <!-- COMPONENT: button-secondary -->
+      <button id="rezero-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-primary-soft text-on-primary-soft border border-outline-variant hover:bg-secondary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Re-Zero Home</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <a href="../post-session-analysis/PostSessionAnalysis.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-gradient-to-br text-on-primary active:scale-95 transition-colors duration-state-change ease-state-change from-on-primary-soft via-primary to-primary-container border-t border-secondary-container border-b-4 border-b-on-primary-soft shadow-md hover:brightness-110 active:translate-y-0.5">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">End Session</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const ring = document.getElementById('gyro-indicator-ring');
+      const horizon = document.getElementById('gyro-horizon');
+      const horizonLine = document.getElementById('gyro-horizon-line');
+      const offsetDot = document.getElementById('gyro-offset-dot');
+      const valOffset = document.getElementById('val-offset');
+      const valTilt = document.getElementById('val-tilt');
+      const valPitch = document.getElementById('val-pitch');
+      const valRoll = document.getElementById('val-roll');
+      const statusBadge = document.getElementById('gyro-status-badge');
+      const statusText = document.getElementById('gyro-status-text');
+      const centerBox = document.getElementById('gyro-center-readout-box');
+      const centerText = document.getElementById('gyro-center-readout-text');
+      const rezeroBtn = document.getElementById('rezero-btn');
+
+      function lerp(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      function updateOffsetVisual(offsetMm) {
+        // Shift from cerulean blue (#006194 -> 0,97,148) to vibrant red (#EF4444 -> 239,68,68)
+        const t = Math.min(1, Math.max(0, (offsetMm - 0.30) / 1.20));
+        const r = lerp(0, 239, t);
+        const g = lerp(97, 68, t);
+        const b = lerp(148, 68, t);
+        const strokeColor = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+
+        // Soft tint fill shifts from #E7F2FF (231,242,255) to #FEE2E2 (254,226,226)
+        const fr = lerp(231, 254, t);
+        const fg = lerp(242, 226, t);
+        const fb = lerp(255, 226, t);
+        const fillColor = 'rgb(' + fr + ', ' + fg + ', ' + fb + ')';
+
+        ring.setAttribute('stroke', strokeColor);
+        ring.setAttribute('fill', fillColor);
+        horizonLine.setAttribute('stroke', strokeColor);
+        offsetDot.setAttribute('fill', strokeColor);
+        if (centerBox) centerBox.style.borderColor = strokeColor;
+        if (centerText) centerText.style.color = strokeColor;
+
+        // Shift horizon position & tilt proportionally
+        const dy = (offsetMm * 16).toFixed(1);
+        const deg = (offsetMm * -10).toFixed(1);
+        horizon.style.transform = 'rotate(' + deg + 'deg) translateY(' + dy + 'px)';
+
+        // Update numeric readouts
+        const tiltText = '+' + (offsetMm * 7.5).toFixed(1) + '°';
+        valOffset.textContent = offsetMm.toFixed(2) + ' mm';
+        valOffset.style.color = strokeColor;
+        valTilt.textContent = tiltText;
+        if (centerText) centerText.textContent = tiltText;
+        valPitch.textContent = '+' + (offsetMm * 5.6).toFixed(1) + '°';
+        valRoll.textContent = (-offsetMm * 5.0).toFixed(1) + '°';
+
+        if (offsetMm >= 1.10) {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container transition-colors duration-telemetry-tick';
+          statusText.textContent = 'Excess Offset';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft transition-colors duration-telemetry-tick';
+          statusText.textContent = 'Home 0.0°';
+        }
+      }
+
+      if (rezeroBtn) {
+        rezeroBtn.addEventListener('click', function () {
+          updateOffsetVisual(0);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

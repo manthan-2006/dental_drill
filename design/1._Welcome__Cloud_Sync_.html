@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — The Dental Drill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc7b45eea85e20d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-soft': '#E7F2FF',
+        'on-primary-soft': '#003351',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#001D31',
+        'tertiary': '#894D00',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#00201D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'telemetry-tick': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'telemetry-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'telemetry-tick': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-primary-soft via-surface to-surface-container-lowest text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin gap-gutter-lg">
+
+    <!-- Minimal Brand & Cloud Sync Header -->
+    <header class="flex items-center justify-between pt-gutter-xs gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">dentistry</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The Dental Drill</span>
+      </div>
+
+      <!-- Interactive Cloud Sync Status Pill -->
+      <button id="cloud-sync-btn" type="button" aria-label="Sync patient data with cloud storage" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary hover:bg-primary-soft transition-colors duration-state-change">
+        <span id="cloud-sync-icon" class="material-symbols-outlined text-title-md text-success" aria-hidden="true">cloud_done</span>
+        <span id="cloud-sync-label" data-design-text-token="body-sm" class="font-body text-body-sm">Synced · 2m</span>
+      </button>
+    </header>
+
+    <!-- Spacious Minimal Centered Hero -->
+    <main class="flex flex-col items-center text-center gap-gutter-xl my-auto py-gutter-md">
+      <!-- Minimal Clinical Handpiece & Reticle Emblem -->
+      <div class="w-48 h-48 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+        <svg viewBox="0 0 220 220" class="w-44 h-44" aria-label="Stylized dental handpiece and telemetry gyroscope graphic">
+          <defs>
+            <radialGradient id="clinicalGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#93CCFF" stop-opacity="0.45"></stop>
+              <stop offset="70%" stop-color="#E7F2FF" stop-opacity="0.2"></stop>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            </radialGradient>
+            <linearGradient id="handpieceBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#004B73"></stop>
+              <stop offset="40%" stop-color="#3198DC"></stop>
+              <stop offset="100%" stop-color="#006194"></stop>
+            </linearGradient>
+          </defs>
+
+          <circle cx="110" cy="110" r="94" fill="url(#clinicalGlow)"></circle>
+          <circle cx="110" cy="110" r="88" fill="#FFFFFF" stroke="#DBE3EE" stroke-width="1"></circle>
+          <circle cx="110" cy="110" r="74" fill="none" stroke="#006194" stroke-width="1.25" stroke-dasharray="3 6"></circle>
+          <circle cx="110" cy="110" r="46" fill="#E7F2FF" stroke="#BFC7D2" stroke-width="1"></circle>
+
+          <!-- Precision Dental Handpiece -->
+          <g transform="rotate(-18 110 110)">
+            <rect x="102" y="46" width="16" height="64" rx="8" fill="url(#handpieceBodyGrad)"></rect>
+            <rect x="106" y="54" width="4" height="36" rx="2" fill="#93CCFF" fill-opacity="0.5"></rect>
+            <path d="M105 108 L115 108 L113 130 L107 130 Z" fill="#003351"></path>
+            <rect x="103" y="130" width="14" height="10" rx="3" fill="url(#handpieceBodyGrad)"></rect>
+            <path d="M108.5 140 L111.5 140 L110.5 156 L109.5 156 Z" fill="#3F4850"></path>
+          </g>
+
+          <circle cx="110" cy="110" r="5" fill="#006A61" stroke="#FFFFFF" stroke-width="1.75"></circle>
+        </svg>
+      </div>
+
+      <!-- Minimal Headline & Cloud-Ready Copy -->
+      <div class="flex flex-col items-center gap-gutter-sm max-w-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Precision Dental Telemetry
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Chairside gyroscope alignment and vibration logs, automatically synced across your operatory devices.
+        </p>
+      </div>
+    </main>
+
+    <!-- Prominent Cloud Reports Access & Primary Handpiece Action -->
+    <footer class="flex flex-col gap-gutter-sm pb-gutter-sm">
+      <!-- Prominent Previous Patient Reports Card -->
+      <!-- COMPONENT: card-interactive -->
+      <a href="../post-session-analysis/PostSessionAnalysis.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-primary-soft hover:border-primary transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_shared</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Previous Patient Reports</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">14 cloud-synced sessions · Review</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Primary Action: Connect Handpiece -->
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../bluetooth-connect/BluetoothConnect.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-br text-on-primary active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary from-on-primary-soft via-primary to-primary-container border-t border-secondary-container border-b-4 border-b-on-primary-soft shadow-md hover:brightness-110 active:translate-y-0.5">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bluetooth_searching</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Connect Handpiece</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('cloud-sync-btn');
+      const icon = document.getElementById('cloud-sync-icon');
+      const label = document.getElementById('cloud-sync-label');
+      if (!btn || !icon || !label) return;
+      btn.addEventListener('click', function () {
+        icon.textContent = 'sync';
+        icon.className = 'material-symbols-outlined text-title-md text-primary';
+        label.textContent = 'Syncing...';
+        setTimeout(function () {
+          icon.textContent = 'cloud_done';
+          icon.className = 'material-symbols-outlined text-title-md text-success';
+          label.textContent = 'Synced · Now';
+        }, 500);
+      });
+    })();
+  </script>
+
+
+</body></html>

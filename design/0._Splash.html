@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dental Drill — Clinical Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc7b45eea85e20d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-soft': '#E7F2FF',
+        'on-primary-soft': '#003351',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#001D31',
+        'tertiary': '#894D00',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#00201D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'telemetry-tick': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'telemetry-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'telemetry-tick': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes reticleOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes reticleCounterOrbit {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseHalo {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50% { opacity: 0.95; transform: scale(1.04); }
+    }
+    @keyframes splashReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .orbit-cw { animation: reticleOrbit 18s linear infinite; }
+    .orbit-ccw { animation: reticleCounterOrbit 12s linear infinite; }
+    .halo-pulse { animation: pulseHalo 3.2s ease-in-out infinite; }
+    .splash-reveal { animation: splashReveal 500ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-cw, .orbit-ccw, .halo-pulse, .splash-reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-on-secondary-container via-on-primary-soft to-primary text-on-primary font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin gap-gutter-xl">
+
+    <!-- Top Minimal Telemetry Header -->
+    <header class="flex items-center justify-between pt-gutter-sm">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-container">SYS v2.4</span>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-on-secondary-container text-success-container border border-primary">
+        <span class="w-2 h-2 rounded-full bg-success-container inline-block" aria-hidden="true"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">BLE 5.2 · READY</span>
+      </span>
+    </header>
+
+    <!-- Cinematic Glowing Medical Telemetry Reticle & Sleek Wordmark -->
+    <main class="flex flex-col items-center text-center gap-section my-auto py-gutter-lg">
+      <!-- Glowing Reticle -->
+      <div class="relative w-64 h-64 flex items-center justify-center">
+        <svg viewBox="0 0 260 260" class="w-64 h-64" aria-label="Glowing medical telemetry reticle">
+          <defs>
+            <radialGradient id="reticleHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#B3FFF3" stop-opacity="0.45"></stop>
+              <stop offset="45%" stop-color="#54B3F8" stop-opacity="0.22"></stop>
+              <stop offset="100%" stop-color="#001D31" stop-opacity="0"></stop>
+            </radialGradient>
+            <linearGradient id="sweepCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B3FFF3"></stop>
+              <stop offset="100%" stop-color="#54B3F8"></stop>
+            </linearGradient>
+            <filter id="reticleGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ambient Radial Halo -->
+          <circle cx="130" cy="130" r="122" fill="url(#reticleHalo)" class="halo-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+
+          <!-- Outer Calibration Ring (Rotating CW) -->
+          <g class="orbit-cw" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="130" cy="130" r="106" fill="none" stroke="#93CCFF" stroke-width="1.25" stroke-dasharray="4 8" stroke-opacity="0.7"></circle>
+            <line x1="130" y1="16" x2="130" y2="26" stroke="#B3FFF3" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="130" y1="234" x2="130" y2="244" stroke="#B3FFF3" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="16" y1="130" x2="26" y2="130" stroke="#B3FFF3" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="234" y1="130" x2="244" y2="130" stroke="#B3FFF3" stroke-width="2.5" stroke-linecap="round"></line>
+          </g>
+
+          <!-- Luminous Sweeping Arcs (Rotating CCW) -->
+          <g class="orbit-ccw" filter="url(#reticleGlow)" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M 48 130 A 82 82 0 0 1 130 48" fill="none" stroke="url(#sweepCyan)" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M 212 130 A 82 82 0 0 1 130 212" fill="none" stroke="#93CCFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"></path>
+          </g>
+
+          <!-- Precision Inner Grid & Crosshair -->
+          <circle cx="130" cy="130" r="62" fill="#001D31" fill-opacity="0.55" stroke="#54B3F8" stroke-width="1.5"></circle>
+          <circle cx="130" cy="130" r="36" fill="none" stroke="#B3FFF3" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.75"></circle>
+          <line x1="68" y1="130" x2="192" y2="130" stroke="#93CCFF" stroke-width="0.75" stroke-opacity="0.5"></line>
+          <line x1="130" y1="68" x2="130" y2="192" stroke="#93CCFF" stroke-width="0.75" stroke-opacity="0.5"></line>
+
+          <!-- Centered Clinical Handpiece Silhouette -->
+          <g transform="rotate(-16 130 130)">
+            <rect x="122" y="74" width="16" height="58" rx="8" fill="#FFFFFF" fill-opacity="0.95"></rect>
+            <rect x="126" y="82" width="4" height="30" rx="2" fill="#54B3F8"></rect>
+            <path d="M125 132 L135 132 L133 152 L127 152 Z" fill="#C1E0FF"></path>
+            <rect x="123" y="152" width="14" height="9" rx="3" fill="#FFFFFF"></rect>
+            <path d="M128.5 161 L131.5 161 L130.5 176 L129.5 176 Z" fill="#B3FFF3"></path>
+          </g>
+
+          <!-- Glowing Target Lock Dot -->
+          <circle cx="130" cy="130" r="6" fill="#B3FFF3" stroke="#001D31" stroke-width="2" filter="url(#reticleGlow)"></circle>
+        </svg>
+      </div>
+
+      <!-- Sleek Clinical Typography -->
+      <div class="splash-reveal flex flex-col items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success-container tracking-widest">PRECISION HANDPIECE SUITE</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary text-balance">
+          The Dental Drill
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-container text-pretty max-w-xs">
+          Real-time 3-axis gyroscope alignment, vibration telemetry, and chairside diagnostics.
+        </p>
+      </div>
+    </main>
+
+    <!-- Sleek Transition Footer -->
+    <footer class="flex flex-col items-center gap-gutter-md pb-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../welcome-cloud/WelcomeCloud.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-br from-on-primary-soft via-primary to-primary-container text-on-primary border-t border-secondary-container border-b-4 border-b-on-primary-soft shadow-md hover:brightness-110 active:scale-95 active:translate-y-0.5 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Enter Clinical Suite</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-container">3-AXIS GYRO · 1.2 KHZ RMS</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

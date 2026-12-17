@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyroscope Calibration — The Dental Drill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc7b45eea85e20d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-soft': '#E7F2FF',
+        'on-primary-soft': '#003351',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#001D31',
+        'tertiary': '#894D00',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#00201D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'telemetry-tick': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'telemetry-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'telemetry-tick': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin gap-gutter-md">
+
+    <!-- Task Flow Header -->
+    <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../session-setup-focused/SessionSetupFocused.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Session Details" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-primary-soft hover:text-on-primary-soft transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Calibration</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">PT-4082 · Tooth #19 · Dr. Vance</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-status -->
+      <span id="cal-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft transition-colors duration-telemetry-tick">
+        <span id="cal-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Awaiting Zero</span>
+      </span>
+    </header>
+
+    <!-- Main Real-Time Gyroscope Calibration View -->
+    <main class="flex flex-col gap-gutter-md flex-1 justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Real-time gyroscope calibration display">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <svg viewBox="0 0 28 28" class="w-7 h-7 shrink-0" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" fill="#E7F2FF" stroke="#006194" stroke-width="2"></circle>
+              <line x1="14" y1="2" x2="14" y2="6" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="14" y1="22" x2="14" y2="26" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="2" y1="14" x2="6" y2="14" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="22" y1="14" x2="26" y2="14" stroke="#006194" stroke-width="2" stroke-linecap="round"></line>
+              <circle cx="14" cy="14" r="4" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Home Position</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hold handpiece steady to zero axes</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Concentric Radar Gyroscope Display -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 280 280" class="w-64 h-64" aria-label="Real-time gyroscope reticle showing tilt, pitch, and roll">
+            <!-- Concentric Radar/Target Grid -->
+            <circle cx="140" cy="140" r="130" fill="#F7F9FF" stroke="#BFC7D2" stroke-width="1.5"></circle>
+            <circle id="cal-ring" cx="140" cy="140" r="106" fill="#E7F2FF" stroke="#006194" stroke-width="3.5" style="transition: stroke 150ms ease, fill 150ms ease;"></circle>
+            <circle cx="140" cy="140" r="84" fill="none" stroke="#BFC7D2" stroke-width="1" stroke-dasharray="2 4"></circle>
+            <circle cx="140" cy="140" r="64" fill="#FFFFFF" fill-opacity="0.7" stroke="#93CCFF" stroke-width="1.25"></circle>
+            <circle cx="140" cy="140" r="44" fill="none" stroke="#BFC7D2" stroke-width="1" stroke-dasharray="3 3"></circle>
+
+            <!-- Cardinal Tick Marks -->
+            <line x1="140" y1="10" x2="140" y2="22" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="140" y1="258" x2="140" y2="270" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="10" y1="140" x2="22" y2="140" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="258" y1="140" x2="270" y2="140" stroke="#006194" stroke-width="2.5" stroke-linecap="round"></line>
+
+            <!-- Radar Crosshair & Diagonal Grid -->
+            <line x1="65" y1="65" x2="215" y2="215" stroke="#DBE3EE" stroke-width="1"></line>
+            <line x1="215" y1="65" x2="65" y2="215" stroke="#DBE3EE" stroke-width="1"></line>
+            <line x1="34" y1="140" x2="246" y2="140" stroke="#BFC7D2" stroke-width="1"></line>
+            <line x1="140" y1="34" x2="140" y2="246" stroke="#BFC7D2" stroke-width="1"></line>
+
+            <!-- Dynamic Horizon Line -->
+            <g id="cal-horizon" style="transform-box: fill-box; transform-origin: center; transform: rotate(-2deg) translateY(2px); transition: transform 150ms ease;">
+              <line x1="56" y1="140" x2="224" y2="140" stroke="#006194" stroke-width="3.5" stroke-linecap="round"></line>
+              <circle cx="140" cy="140" r="8" fill="#006194" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+
+            <!-- Center Green Target Dot & Safe Zone Ring -->
+            <circle cx="140" cy="140" r="24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="2 2"></circle>
+            <circle cx="140" cy="140" r="11" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </svg>
+
+          <!-- Prominent Degree Readout Directly Below Graphic -->
+          <div id="cal-readout-box" class="inline-flex items-center justify-center px-gutter-xl py-gutter-xs rounded-md bg-surface-container-lowest border border-primary">
+            <span id="cal-readout-text" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">+0.8°</span>
+          </div>
+
+          <!-- Degree Scale Numbers Directly Below Graphic -->
+          <div class="w-64 flex items-center justify-between px-gutter-md pt-gutter-xs border-t border-outline-variant" aria-label="Gyroscope degree scale">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">-5°</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">0°</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+5°</span>
+          </div>
+        </div>
+
+        <!-- Tilt, Pitch & Roll Live Readouts -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-surface-container-low rounded-md p-gutter-sm flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tilt</span>
+            <span id="cal-tilt" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+0.8°</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-gutter-sm flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pitch</span>
+            <span id="cal-pitch" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">+0.6°</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-gutter-sm flex flex-col items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Roll</span>
+            <span id="cal-roll" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">-0.5°</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Calibration & Start Monitoring Actions -->
+    <footer class="flex flex-col gap-gutter-sm pb-gutter-xs">
+      <!-- Set Home Position Button -->
+      <!-- COMPONENT: button-secondary -->
+      <button id="set-home-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary-soft text-on-primary-soft border border-outline-variant hover:bg-secondary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+        <span id="set-home-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+        <span id="set-home-label" data-design-text-token="label-lg" class="font-label text-label-lg">Set Home Position</span>
+      </button>
+
+      <!-- Prominent Start Monitoring CTA -->
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../live-monitoring/LiveMonitoring.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-br text-on-primary active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary from-on-primary-soft via-primary to-primary-container border-t border-secondary-container border-b-4 border-b-on-primary-soft shadow-md hover:brightness-110 active:translate-y-0.5">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Monitoring</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('set-home-btn');
+      const icon = document.getElementById('set-home-icon');
+      const label = document.getElementById('set-home-label');
+      const badge = document.getElementById('cal-status-badge');
+      const badgeText = document.getElementById('cal-status-text');
+      const horizon = document.getElementById('cal-horizon');
+      const readout = document.getElementById('cal-readout-text');
+      const tilt = document.getElementById('cal-tilt');
+      const pitch = document.getElementById('cal-pitch');
+      const roll = document.getElementById('cal-roll');
+
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        horizon.style.transform = 'rotate(0deg) translateY(0px)';
+        readout.textContent = '0.0°';
+        tilt.textContent = '0.0°';
+        pitch.textContent = '0.0°';
+        roll.textContent = '0.0°';
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container transition-colors duration-telemetry-tick';
+        badgeText.textContent = 'Home Zeroed';
+        btn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-success-container text-on-success-container border border-success transition-colors duration-state-change ease-state-change';
+        icon.textContent = 'check_circle';
+        label.textContent = 'Home Position Zeroed (0.0°)';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient &amp; Doctor Details — The Dental Drill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc7b45eea85e20d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-soft': '#E7F2FF',
+        'on-primary-soft': '#003351',
+        'secondary': '#43617C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C1E0FF',
+        'on-secondary-container': '#001D31',
+        'tertiary': '#894D00',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#00201D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'telemetry-tick': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'telemetry-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'telemetry-tick': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between p-page-margin gap-gutter-md">
+
+    <!-- Enlarged 60% Upper Section: Dynamic Gradient Header, Telemetry Badges & 5 Session Fields -->
+    <div class="flex-[3] flex flex-col gap-gutter-md">
+
+      <!-- Dynamic Gradient Clinical Header -->
+      <header class="relative overflow-hidden rounded-xl bg-gradient-to-br from-on-primary-soft via-primary to-primary-container text-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Subtle High-Tech Clinical SVG Grid & Waveform Accent -->
+        <svg viewBox="0 0 360 120" class="w-full h-full opacity-20 pointer-events-none absolute inset-0" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="30" x2="360" y2="30" stroke="#C1E0FF" stroke-width="0.75" stroke-dasharray="3 4"></line>
+          <line x1="0" y1="60" x2="360" y2="60" stroke="#C1E0FF" stroke-width="0.75" stroke-dasharray="3 4"></line>
+          <line x1="0" y1="90" x2="360" y2="90" stroke="#C1E0FF" stroke-width="0.75" stroke-dasharray="3 4"></line>
+          <polyline points="0,82 70,82 95,64 115,96 135,54 155,82 230,82 250,70 270,92 290,82 360,82" fill="none" stroke="#B3FFF3" stroke-width="1.5"></polyline>
+          <circle cx="315" cy="42" r="28" fill="none" stroke="#C1E0FF" stroke-width="1" stroke-dasharray="4 4"></circle>
+          <circle cx="315" cy="42" r="14" fill="none" stroke="#FFFFFF" stroke-width="1"></circle>
+        </svg>
+
+        <!-- Top Navigation & Connection Row -->
+        <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-icon -->
+            <a href="../bluetooth-connect/BluetoothConnect.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Bluetooth Pairing" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-primary-soft hover:text-on-primary-soft transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </a>
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Session Details</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-container">Chairside Telemetry Setup</span>
+            </div>
+          </div>
+
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">S4 · BLE 5.2</span>
+          </span>
+        </div>
+
+        <!-- Subtle Medical Telemetry Badges -->
+        <div class="relative z-10 flex flex-wrap items-center gap-gutter-xs" aria-label="Active telemetry specifications">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-on-primary-soft text-secondary-container border border-secondary">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">explore</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">3-Axis Gyro</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-on-primary-soft text-secondary-container border border-secondary">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">vibration</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1.2 kHz RMS</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-on-primary-soft text-secondary-container border border-secondary">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">±5.0° Limit</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- 5-Field Session Form Card with High-Tech Clinical Accent Header -->
+      <main class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg flex-1 justify-center">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">CLINICAL RECORD · SES-1094</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">CLOUD SYNCED</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <!-- 1. Patient ID (Floating Label + Soft Tint) -->
+          <label data-component-id="input-field-compact" data-component-type="input-field" data-component-variant="text" class="relative block w-full">
+            <span data-design-text-token="label-sm" class="absolute -top-2.5 left-3 z-10 px-gutter-xs rounded-sm bg-surface-container-lowest font-headline text-label-sm text-primary">Patient ID</span>
+            <input type="text" value="PT-4082" placeholder="PT-0000" class="w-full rounded-md bg-primary-soft border-2 border-secondary px-gutter-md pt-gutter-md pb-gutter-sm font-mono text-mono-md text-on-primary-soft placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-secondary-container">
+          </label>
+
+          <!-- 2. Patient Name (Floating Label + Soft Tint) -->
+          <label data-component-id="input-field-compact" data-component-type="input-field" data-component-variant="text" class="relative block w-full">
+            <span data-design-text-token="label-sm" class="absolute -top-2.5 left-3 z-10 px-gutter-xs rounded-sm bg-surface-container-lowest font-headline text-label-sm text-primary">Name</span>
+            <input type="text" value="Elena Rostova" placeholder="Elena Rostova" class="w-full rounded-md bg-primary-soft border-2 border-secondary px-gutter-md pt-gutter-md pb-gutter-sm font-headline text-body-md text-on-primary-soft placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-secondary-container">
+          </label>
+        </div>
+
+        <!-- 3. Doctor Name (Floating Label + Soft Tint) -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative block w-full">
+          <span data-design-text-token="label-sm" class="absolute -top-2.5 left-3 z-10 px-gutter-xs rounded-sm bg-surface-container-lowest font-headline text-label-sm text-primary">Doctor Name</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-primary text-title-md">medical_services</span>
+            <input type="text" value="Dr. Marcus Vance, DDS" placeholder="Dr. Marcus Vance, DDS" class="w-full rounded-md bg-primary-soft border-2 border-secondary pl-10 pr-gutter-md pt-gutter-md pb-gutter-sm font-headline text-body-md text-on-primary-soft placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-secondary-container">
+          </div>
+        </label>
+
+        <!-- 4 & 5. Date and Time (Floating Labels + Soft Tints) -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label data-component-id="input-field-compact" data-component-type="input-field" data-component-variant="text" class="relative block w-full">
+            <span data-design-text-token="label-sm" class="absolute -top-2.5 left-3 z-10 px-gutter-xs rounded-sm bg-surface-container-lowest font-headline text-label-sm text-primary">Date</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-primary text-title-md">calendar_today</span>
+              <input type="text" value="Dec 17, 2026" placeholder="Dec 17, 2026" class="w-full rounded-md bg-primary-soft border-2 border-secondary pl-9 pr-gutter-sm pt-gutter-md pb-gutter-sm font-mono text-mono-sm text-on-primary-soft placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-secondary-container">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-compact" data-component-type="input-field" data-component-variant="text" class="relative block w-full">
+            <span data-design-text-token="label-sm" class="absolute -top-2.5 left-3 z-10 px-gutter-xs rounded-sm bg-surface-container-lowest font-headline text-label-sm text-primary">Time</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-primary text-title-md">schedule</span>
+              <input type="text" value="09:30 AM" placeholder="09:30 AM" class="w-full rounded-md bg-primary-soft border-2 border-secondary pl-9 pr-gutter-sm pt-gutter-md pb-gutter-sm font-mono text-mono-sm text-on-primary-soft placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-secondary-container">
+            </div>
+          </label>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Lower 40% Section: Sequential Workflow -->
+    <footer class="flex-[2] flex flex-col justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant" aria-label="Sequential calibration and monitoring workflow">
+      <!-- Workflow Step Card: Calibration -->
+      <section class="bg-surface-container-lowest border border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">my_location</span>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Step 1 · Home Position</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Zero handpiece axes before drilling</span>
+            </div>
+          </div>
+          <span id="home-status-pill" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
+            <span id="home-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Pending</span>
+          </span>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="home-set-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary-soft text-on-primary-soft border border-outline-variant hover:bg-secondary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span id="home-set-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+          <span id="home-set-label" data-design-text-token="label-lg" class="font-label text-label-lg">Set Home Position</span>
+        </button>
+      </section>
+
+      <!-- Workflow Step 2: Start Monitoring -->
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../live-monitoring/LiveMonitoring.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-br text-on-primary active:scale-95 transition-colors duration-state-change ease-state-change from-on-primary-soft via-primary to-primary-container border-t border-secondary-container border-b-4 border-b-on-primary-soft shadow-md hover:brightness-110 active:translate-y-0.5">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Monitoring</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('home-set-btn');
+      const icon = document.getElementById('home-set-icon');
+      const label = document.getElementById('home-set-label');
+      const pill = document.getElementById('home-status-pill');
+      const pillText = document.getElementById('home-status-text');
+      if (!btn || !icon || !label || !pill || !pillText) return;
+      btn.addEventListener('click', function () {
+        pill.className = 'inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container';
+        pillText.textContent = 'Zeroed 0.0°';
+        icon.textContent = 'check_circle';
+        label.textContent = 'Home Position Set';
+      });
+    })();
+  </script>
+
+
+</body></html>

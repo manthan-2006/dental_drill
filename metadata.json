@@ -1,0 +1,8 @@
+{
+  "name": "The Dental Drill — Clinical Telemetry",
+  "description": "Real-time 3-axis gyroscope alignment, vibration telemetry, and chairside diagnostics for precision dental handpieces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #006194;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #007BB9;
+  --color-on-primary-container: #FDFCFF;
+  --color-primary-soft: #E7F2FF;
+  --color-on-primary-soft: #003351;
+  --color-secondary: #43617C;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #C1E0FF;
+  --color-on-secondary-container: #001D31;
+  --color-tertiary: #894D00;
+  --color-on-tertiary: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+  --color-success: #006A61;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #B3FFF3;
+  --color-on-success-container: #00201D;
+  --color-warning: #904D00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDCC3;
+  --color-on-warning-container: #2F1500;
+  --color-background: #F7F9FF;
+  --color-on-background: #181C20;
+  --color-surface: #F7F9FF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F1F4FA;
+  --color-surface-container: #EBEEF4;
+  --color-surface-container-high: #E5E8EE;
+  --color-surface-container-highest: #DFE3E8;
+  --color-on-surface: #181C20;
+  --color-surface-variant: #DBE3EE;
+  --color-on-surface-variant: #3F4850;
+  --color-outline: #707881;
+  --color-outline-variant: #BFC7D2;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes reticleOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reticleCounterOrbit {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes splashReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orbit-cw {
+  animation: reticleOrbit 18s linear infinite;
+}
+
+.orbit-ccw {
+  animation: reticleCounterOrbit 12s linear infinite;
+}
+
+.halo-pulse {
+  animation: pulseHalo 3.2s ease-in-out infinite;
+}
+
+.splash-reveal {
+  animation: splashReveal 500ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-cw,
+  .orbit-ccw,
+  .halo-pulse,
+  .splash-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
